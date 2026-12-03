@@ -1,0 +1,56 @@
+// Take a positive integer and replace it with the sum of the squares of its digits. Keep repeating this step. If the number eventually becomes 1, the original number is called a happy number.
+
+// A number that is not happy never reaches 1. Instead, it always reaches the number 4 at some point and then keeps repeating the same values forever.
+
+// Given two integers L and R, print all happy numbers from L to R (both included).
+
+// Input Format
+
+// A single line containing two space-separated integers L and R.
+
+// Output Format
+
+// Print all happy numbers in the range L to R in increasing order, separated by a single space. If there is no happy number in the range, print -1.
+
+// Constraints
+
+// 1 ≤ L ≤ R ≤ 10000
+
+// Sample Input
+
+// 10 30
+// Sample Output
+
+// 10 13 19 23 28
+
+#include <stdio.h>
+int main(void) {
+    int l, r;
+    scanf("%d %d", &l, &r);
+    int found = 0;
+    for (int i = l; i <= r; i++) {
+        int n = i;
+        /* Repeat until n reaches 1 (happy) or 4 (not happy) */
+        while (n != 1 && n != 4) {
+            int sum = 0;
+            while (n > 0) {
+                int rem = n % 10;
+                sum = sum + (rem * rem);
+                n = n / 10;
+            }
+            n = sum;
+        }
+        if (n == 1) {
+            if (found == 1) {
+                printf(" ");
+            }
+            printf("%d", i);
+            found = 1;
+        }
+    }
+    if (found == 0) {
+        printf("-1");
+    }
+    printf("\n");
+    return 0;
+}
