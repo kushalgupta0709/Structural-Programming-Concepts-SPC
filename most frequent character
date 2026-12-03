@@ -1,0 +1,44 @@
+// Write a C program that reads a word made of lowercase letters into a character array and finds the character that occurs the most times. If two or more characters have the same highest frequency, print the one that comes first alphabetically. Use an integer array of size 26 to store the frequencies.
+
+// Input Format
+
+// A single word of lowercase English letters.
+// Output Format
+
+// The most frequent character and its frequency, separated by a space.
+// Constraints
+
+// 1 ≤ length of word ≤ 1000
+// The word contains only 'a' to 'z'.
+// Sample Input
+
+// programming
+// Sample Output
+
+// g 2
+// Explanation: g, r and m each appear twice; g comes first alphabetically.
+
+#include <stdio.h>
+int main(void) {
+    char s[1005];
+    int count[26] = {0};
+    scanf("%1004s", s);
+    /* Count how many times each letter appears */
+    int i = 0;
+    while (s[i] != '\0') {
+        int index = s[i] - 'a';
+        count[index]++;
+        i++;
+    }
+    /* Find the letter with the highest count */
+    char ans = 'a';
+    int max_count = count[0];
+    for (int j = 1; j < 26; j++) {
+        if (count[j] > max_count) {
+            max_count = count[j];
+            ans = 'a' + j;
+        }
+    }
+    printf("%c %d\n", ans, max_count);
+    return 0;
+}
