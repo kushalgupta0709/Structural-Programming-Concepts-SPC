@@ -1,0 +1,63 @@
+Write a function int isArmstrong(int n) that returns 1 if n is an Armstrong number and 0 otherwise. An Armstrong number equals the sum of its digits, each raised to the power of the number of digits. Using this function, print all Armstrong numbers between a and b, including a and b.
+
+Input Format:
+
+Two integers a and b separated by a space.
+
+Output Format:
+
+All Armstrong numbers in the range, separated by spaces. If there are none, print -1.
+
+Constraints: 1 ≤ a ≤ b ≤ 10⁵
+
+Sample Input:
+
+
+
+100 500
+Sample Output:
+153 370 371 407
+
+#include <stdio.h>
+int isArmstrong(int n)
+{
+    int temp = n, digits = 0, sum = 0;
+    int x = n;
+    while (x > 0)
+    {
+        digits++;
+        x = x / 10;
+    }
+    temp = n;
+    while (temp > 0)
+    {
+        int rem = temp % 10;
+        int power = 1;
+        for (int i = 1; i <= digits; i++)
+        {
+            power = power * rem;
+        }
+        sum = sum + power;
+        temp = temp / 10;
+    }
+    if (sum == n)
+        return 1;
+    else
+        return 0;
+}
+int main()
+{
+    int a, b, found = 0;
+    scanf("%d %d", &a, &b);
+    for (int i = a; i <= b; i++)
+    {
+        if (isArmstrong(i))
+        {
+            printf("%d ", i);
+            found = 1;
+        }
+    }
+    if (found == 0)
+        printf("-1");
+    return 0;
+}
