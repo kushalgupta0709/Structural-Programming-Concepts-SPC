@@ -1,0 +1,63 @@
+# Write a C program that accepts an integer N as input and prints a triangular pattern containing alternating rows of numbers and uppercase English alphabets.
+
+# The pattern must follow these rules:
+
+# The pattern contains exactly N rows.
+# Each row contains the same number of elements as its row number.
+# For odd-numbered rows (1st, 3rd, 5th, etc.), print consecutive integers starting from 1.
+# For even-numbered rows (2nd, 4th, 6th, etc.), print consecutive uppercase alphabets starting from A.
+# Print all elements without spaces, with each row on a new line.
+# For example, if N = 5, the output should be:
+
+# 1
+# AB
+# 123
+# ABCD
+# 12345
+# 2. Input Format
+# A single integer N, representing the number of rows.
+
+# 3. Output Format
+# Print N rows of the alternating number and alphabet triangle pattern.
+
+# 4. Constraints
+# 1 ≤ N ≤ 9
+
+# 5. Sample Input and Output
+# Sample Test Case 1
+
+# Input:
+
+# 5
+# Output:
+
+# 1
+# AB
+# 123
+# ABCD
+# 12345
+
+#include <stdio.h>
+/* Include other headers as needed */
+int main()
+{
+    /* Enter your code here. Read input from STDIN. Print output to STDOUT */
+    int n;
+    scanf("%d",&n);
+    int num=1;
+        char c='A';
+    for(int i=1 ; i<=n; i++){
+      if(i%2!=0){
+              for(int j=1 ; j<=i; j++){
+                  printf("%d",j);
+              }
+      }
+         else{
+             for(int j=0; j<i ;j++){
+             printf("%c",c +j);
+         }
+    }      
+        printf("\n");
+    }
+    return 0;
+}
