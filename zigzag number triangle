@@ -1,0 +1,56 @@
+ /*The natural numbers 1, 2, 3, ... are placed into a triangle of N rows. Row 1 takes the first number, row 2 takes the next two numbers, row 3 the next three, and so on, so row i holds exactly i numbers.
+
+The triangle is printed in a zigzag way: odd-numbered rows are printed in increasing order, and even-numbered rows are printed in decreasing order.
+
+Given N, print the zigzag triangle.
+
+Input Format
+
+A single integer N, the number of rows.
+
+Output Format
+
+Print N lines. Line i contains the i numbers of row i, separated by a single space, with no space after the last number.
+
+Constraints
+
+1 ≤ N ≤ 20
+
+Sample Input
+
+4
+Sample Output
+
+1
+3 2
+4 5 6
+10 9 8 7 */
+
+#include <stdio.h>
+int main(void) {
+    int n;
+    scanf("%d", &n);
+    int num = 1;
+    for (int row = 1; row <= n; row++) {
+        int start = num;
+        int end = num + row - 1;
+        num = end + 1;
+        if (row % 2 == 1) {
+            for (int i = start; i <= end; i++) {
+                printf("%d", i);
+                if (i < end) {
+                    printf(" ");
+                }
+            }
+        } else {
+            for (int i = end; i >= start; i--) {
+                printf("%d", i);
+                if (i > start) {
+                    printf(" ");
+                }
+            }
+        }
+        printf("\n");
+    }
+    return 0;
+}
