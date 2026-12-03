@@ -1,0 +1,40 @@
+# Three positive integers (a, b, c) form a Pythagorean triplet if a < b < c and a² + b² = c². For example, (3, 4, 5) is a Pythagorean triplet because 9 + 16 = 25.
+
+# Given an integer N, count how many Pythagorean triplets exist in which all three numbers are less than or equal to N. Each triplet must be counted only once.
+
+# Input Format
+
+# A single integer N.
+
+# Output Format
+
+# Print a single integer, the number of Pythagorean triplets (a, b, c) with 1 ≤ a < b < c ≤ N.
+
+# Constraints
+
+# 1 ≤ N ≤ 300
+
+# Sample Input
+
+# 10
+# Sample Output
+
+# 2
+
+#include <stdio.h>
+int main(void) {
+    int n;
+    scanf("%d", &n);
+    int count = 0;
+    for (int i = 1; i <= n; i++) {
+        for (int j = i + 1; j <= n; j++) {
+            for (int k = j + 1; k <= n; k++) {
+                if (i * i + j * j == k * k) {
+                    count++;
+                }
+            }
+        }
+    }
+    printf("%d\n", count);
+    return 0;
+}
