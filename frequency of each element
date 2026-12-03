@@ -1,0 +1,53 @@
+/*Write a C program that reads N integers into an array and prints how many times each distinct element occurs. Print the elements in the order of their first appearance in the array.
+
+Input Format
+
+First line: an integer N.
+Second line: N space-separated integers.
+Output Format
+
+One line per distinct element: the element and its frequency, separated by a space.
+Constraints
+
+1 ≤ N ≤ 100
+-10^4 ≤ element ≤ 10^4
+Sample Input
+
+7
+4 2 4 5 2 4 9
+Sample Output
+
+4 3
+2 2
+5 1
+9 1 */
+#include <stdio.h>
+int main(void) {
+    int n, arr[1000];
+    scanf("%d", &n);
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+    for (int i = 0; i < n; i++) {
+        /* Check if arr[i] appeared before index i */
+        int seen_before = 0;
+        for (int k = 0; k < i; k++) {
+            if (arr[k] == arr[i]) {
+                seen_before = 1;
+                break;
+            }
+        }
+        if (seen_before) {
+            continue;
+        }
+        /* Count total occurrences of arr[i] */
+        int count = 0;
+        for (int j = 0; j < n; j++) {
+            if (arr[j] == arr[i]) {
+                count++;
+            }
+        }
+        printf("%d %d\n", arr[i], count);
+    }
+    return 0;
+}
